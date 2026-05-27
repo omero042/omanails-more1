@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Oma Nails & More</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-logo">
+        <span class="logo-icon">✦</span>
+        <span>Oma Nails</span>
+      </a>
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-page="bookings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Bookings
+        <span class="badge" id="pending-badge"></span>
+      </button>
+      <button class="nav-item" data-page="messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Messages
+        <span class="badge" id="message-badge"></span>
+      </button>
+      <button class="nav-item" data-page="services">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Services
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="btn-back-site">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 12l6-6M3 12l6 6"/></svg>
+        View Site
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbar-date"></span>
+        <div class="admin-avatar">OA</div>
+      </div>
+    </header>
+
+    <!-- ─── DASHBOARD PAGE ─── -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1>Overview</h1>
+        <p class="page-subtitle">Welcome back. Here's what's happening at Oma Nails today.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-card--gold">
+          <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="stat-card-info">
+            <span class="stat-card-value" id="stat-total">—</span>
+            <span class="stat-card-label">Total Bookings</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--amber">
+          <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-card-info">
+            <span class="stat-card-value" id="stat-today">—</span>
+            <span class="stat-card-label">Today's Appointments</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--green">
+          <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-card-info">
+            <span class="stat-card-value" id="stat-completed">—</span>
+            <span class="stat-card-label">Completed</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--blue">
+          <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="stat-card-info">
+            <span class="stat-card-value" id="stat-messages">—</span>
+            <span class="stat-card-label">Unread Messages</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Bookings</h3>
+            <button class="btn-text" data-page="bookings">View All</button>
+          </div>
+          <div class="recent-list" id="recent-bookings">
+            <div class="skeleton-list">
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Popular Services</h3>
+          </div>
+          <div class="popular-list" id="popular-services">
+            <div class="skeleton-list">
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Status Breakdown -->
+      <div class="card mt-24">
+        <div class="card-header">
+          <h3>Booking Status Breakdown</h3>
+        </div>
+        <div class="status-breakdown" id="status-breakdown">
+          <div class="status-bar-item">
+            <div class="status-bar-label"><span class="dot dot--amber"></span>Pending</div>
+            <div class="status-bar-track"><div class="status-bar-fill fill--amber" id="bar-pending" style="width:0%"></div></div>
+            <span class="status-bar-count" id="count-pending">0</span>
+          </div>
+          <div class="status-bar-item">
+            <div class="status-bar-label"><span class="dot dot--blue"></span>Confirmed</div>
+            <div class="status-bar-track"><div class="status-bar-fill fill--blue" id="bar-confirmed" style="width:0%"></div></div>
+            <span class="status-bar-count" id="count-confirmed">0</span>
+          </div>
+          <div class="status-bar-item">
+            <div class="status-bar-label"><span class="dot dot--green"></span>Completed</div>
+            <div class="status-bar-track"><div class="status-bar-fill fill--green" id="bar-completed" style="width:0%"></div></div>
+            <span class="status-bar-count" id="count-completed">0</span>
+          </div>
+          <div class="status-bar-item">
+            <div class="status-bar-label"><span class="dot dot--red"></span>Cancelled</div>
+            <div class="status-bar-track"><div class="status-bar-fill fill--red" id="bar-cancelled" style="width:0%"></div></div>
+            <span class="status-bar-count" id="count-cancelled">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── BOOKINGS PAGE ─── -->
+    <section class="page" id="page-bookings">
+      <div class="page-header">
+        <h1>Bookings</h1>
+        <p class="page-subtitle">Manage all client appointments</p>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="bookings-search" placeholder="Search name, email, service…" />
+        </div>
+        <select id="bookings-status-filter">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <input type="date" id="bookings-date-filter" placeholder="Filter by date" />
+        <button class="btn-gold" id="clear-filters">Clear</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="bookings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Client</th>
+              <th>Service</th>
+              <th>Date & Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody">
+            <tr><td colspan="6" class="empty-row">Loading bookings…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─── MESSAGES PAGE ─── -->
+    <section class="page" id="page-messages">
+      <div class="page-header">
+        <h1>Messages</h1>
+        <p class="page-subtitle">Client enquiries and contact form submissions</p>
+      </div>
+
+      <div class="messages-list" id="messages-list">
+        <div class="empty-state">Loading messages…</div>
+      </div>
+    </section>
+
+    <!-- ─── SERVICES PAGE ─── -->
+    <section class="page" id="page-services">
+      <div class="page-header">
+        <h1>Services</h1>
+        <p class="page-subtitle">Current service catalog and pricing</p>
+      </div>
+
+      <div class="services-admin-grid" id="services-admin-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Booking Detail Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="booking-modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Booking Details</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

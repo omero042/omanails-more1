@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book an Appointment — Oma Nails & More</title>
+  <meta name="description" content="Book your luxury nail appointment at Oma Nails & More. Easy online booking with instant confirmation." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Oma Nails <span class="logo-ampersand">&amp;</span> More</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="booking.html" class="nav-link active">Book Now</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="hero hero--page" id="hero">
+    <div class="hero-glow hero-glow--left"></div>
+    <div class="hero-glow hero-glow--right"></div>
+    <div class="hero-content" style="padding-top: 80px;">
+      <p class="hero-tagline">✦ Reserve Your Session ✦</p>
+      <h1 class="hero-title">
+        Book With<br />
+        <span class="hero-title-accent">Confidence</span>
+      </h1>
+      <p class="hero-subtitle" style="max-width: 600px;">
+        Secure your appointment in just a few clicks. Select your service, date, and time that works best for you.
+      </p>
+    </div>
+  </section>
+
+  <!-- BOOKING SECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="booking-layout">
+        <!-- Booking Form -->
+        <div class="booking-panel">
+          <h3 class="panel-heading">Appointment Details</h3>
+          <p class="panel-copy">Fill in your information and we'll confirm your booking right away.</p>
+
+          <form class="booking-form" id="booking-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="client-name">Full Name</label>
+                <input type="text" id="client-name" name="clientName" placeholder="e.g. Adaeze Okafor" required />
+              </div>
+              <div class="form-group">
+                <label for="client-email">Email Address</label>
+                <input type="email" id="client-email" name="clientEmail" placeholder="e.g. ada@email.com" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="client-phone">Phone Number</label>
+                <input type="tel" id="client-phone" name="clientPhone" placeholder="e.g. +234 801 234 5678" required />
+              </div>
+              <div class="form-group">
+                <label for="service-select">Select Service</label>
+                <select id="service-select" name="service" required>
+                  <option value="" disabled selected>Choose a service…</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="appt-date">Preferred Date</label>
+                <input type="date" id="appt-date" name="appointmentDate" required />
+              </div>
+              <div class="form-group">
+                <label for="appt-time">Preferred Time</label>
+                <select id="appt-time" name="appointmentTime" required>
+                  <option value="" disabled selected>Pick a time slot…</option>
+                  <option value="09:00">9:00 AM</option>
+                  <option value="09:30">9:30 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="10:30">10:30 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="11:30">11:30 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="12:30">12:30 PM</option>
+                  <option value="13:00">1:00 PM</option>
+                  <option value="13:30">1:30 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="14:30">2:30 PM</option>
+                  <option value="15:00">3:00 PM</option>
+                  <option value="15:30">3:30 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                  <option value="16:30">4:30 PM</option>
+                  <option value="17:00">5:00 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="special-requests">Special Requests (Optional)</label>
+              <textarea id="special-requests" name="specialRequests" rows="4" placeholder="Any nail inspo, allergies, or special requests…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit" id="submit-booking">
+              <span class="btn-text">Confirm Booking</span>
+              <span class="btn-loader"></span>
+            </button>
+          </form>
+
+          <!-- Confirmation Screen -->
+          <div class="confirmation-screen hidden" id="confirmation-screen">
+            <div class="confirmation-icon">
+              <svg viewBox="0 0 80 80" class="checkmark-svg">
+                <circle class="checkmark-circle" cx="40" cy="40" r="36" fill="none" stroke-width="3"/>
+                <path class="checkmark-path" d="M22 40 L35 53 L58 27" fill="none" stroke-width="3"/>
+              </svg>
+            </div>
+            <h3 class="confirmation-title">Booking Confirmed!</h3>
+            <p class="confirmation-text">Thank you, <span id="confirm-name"></span>!</p>
+            <div class="confirmation-details" id="confirmation-details"></div>
+            <button class="btn btn-outline btn-reset" id="reset-booking">Book Another Appointment</button>
+          </div>
+        </div>
+
+        <!-- Booking Benefits -->
+        <div class="booking-panel">
+          <h3 class="panel-heading">Why Book With Us</h3>
+
+          <div class="booking-benefits">
+            <div class="benefit-item" data-reveal>
+              <strong>✦ Instant Confirmation</strong>
+              <p>Your booking is confirmed immediately. Check your email for details.</p>
+            </div>
+            <div class="benefit-item" data-reveal>
+              <strong>✦ Flexible Scheduling</strong>
+              <p>Book around your schedule. We're open Mon–Sat, 9AM–6PM.</p>
+            </div>
+            <div class="benefit-item" data-reveal>
+              <strong>✦ Expert Artisans</strong>
+              <p>All our nail artists are certified professionals with years of experience.</p>
+            </div>
+            <div class="benefit-item" data-reveal>
+              <strong>✦ Premium Experience</strong>
+              <p>Enjoy luxury ambiance, premium products, and personalized attention.</p>
+            </div>
+            <div class="benefit-item" data-reveal>
+              <strong>✦ Custom Designs</strong>
+              <p>Bring your inspiration—we'll create custom designs tailored to you.</p>
+            </div>
+            <div class="benefit-item" data-reveal>
+              <strong>✦ Easy Modifications</strong>
+              <p>Need to reschedule or change your service? Just reach out to us.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(143, 63, 52, 0.1);">
+            <p style="color: var(--text-soft); font-size: 0.95rem; margin: 0;">
+              <strong>Questions?</strong> <a href="contact.html" style="color: var(--accent); text-decoration: underline;">Contact us</a> or call +234 812 345 6789.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="footer-glow"></div>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">Oma Nails <span class="logo-ampersand">&amp;</span> More</span>
+        </a>
+        <p class="footer-description">
+          Enugu's premier luxury nail studio. We transform nails into wearable art with passion, precision, and premium products.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" class="social-link" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
+          <a href="#" class="social-link" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4 class="footer-heading">Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4 class="footer-heading">Services</h4>
+        <ul>
+          <li><a href="services.html">Classic Manicure</a></li>
+          <li><a href="services.html">Gel Extensions</a></li>
+          <li><a href="services.html">Nail Art</a></li>
+          <li><a href="services.html">Acrylic Full Set</a></li>
+          <li><a href="services.html">Nail Treatments</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4 class="footer-heading">Get in Touch</h4>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>1. Prince Street, Monarch Avenue, Enugu</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>+234 812 345 6789</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>hello@omanails.com</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Oma Nails &amp; More. All rights reserved.</p>
+      <p class="footer-credit">Designed with ✦ Ominitech Group</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/page-common.js"></script>
+  <script src="js/page-booking.js"></script>
+</body>
+</html>
